@@ -4,17 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ASP.NET Core middleware that resizes images from URL query parameters. Published to NuGet as `Core5.ImageResizer` (assembly and namespace `ImageResizer.AspNetCore`). It is a maintained fork of keyone2693/ImageResizer.AspNetCore.
 
+Dependencies must not need a commercial licence.
+
 ## Commands
 
 ```bash
 dotnet build ImageResizing.sln
-dotnet run --project TestExample --framework net10.0   # http://localhost:5000
+dotnet run --project TestExample --framework net11.0   # http://localhost:5000
 dotnet pack ImageResizer.AspNetCore -c Release
 ```
 
 - There are no test projects and no lint setup. To verify a change, run `TestExample` and request images, for example `/images/kurdcity.jpg?w=200&h=200&mode=crop`.
 - A build also creates the NuGet package (`GeneratePackageOnBuild`).
-- Both projects target `net8.0;net9.0;net10.0`. Running a target needs that runtime installed.
+- Both projects target `net10.0;net11.0`, so the build needs the .NET 11 SDK. On this Mac, Homebrew `dotnet` is SDK 10 only; use `/usr/local/share/dotnet/dotnet`.
 - `.github/workflows/dotnet-core.yml` is out of date (.NET Core 3.1, `release` branch only). Do not treat it as a check on changes.
 
 ## Architecture
@@ -33,7 +35,7 @@ Things to know when you change it:
 - A new query parameter needs a field in the `ResizeParams` struct (`Helpers/Params.cs`), parsing in `GetResizeParams`, and an entry in `ResizeParams.ToString()`. Field names are the accepted query keys, and `ToString()` feeds the cache key.
 - `mode` applies only when both `w` and `h` are given. Otherwise it is `max`.
 - The watermark JSON schema is defined by `Models/`. `TestExample/wwwroot/ImageResizerJson.json` is a correct text watermark example.
-- Images are processed with SkiaSharp 3.x. `SKFilterQuality` is obsolete there, so use `SKSamplingOptions`.
+- Images are processed with SkiaSharp 4.x. `SKFilterQuality` is obsolete, so use `SKSamplingOptions`.
 
 ## Known problems
 
