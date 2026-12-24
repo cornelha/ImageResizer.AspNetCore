@@ -30,7 +30,8 @@ namespace ImageResizer.AspNetCore
         private static readonly string[] suffixes = new string[] {
             ".png",
             ".jpg",
-            ".jpeg"
+            ".jpeg",
+            ".webp"
         };
 
         public ImageResizerMiddleware(RequestDelegate req, IWebHostEnvironment env, ILogger<ImageResizerMiddleware> logger, IMemoryCache memoryCache)
@@ -117,7 +118,12 @@ namespace ImageResizer.AspNetCore
             var imageData = GetImageData(imagePath, resizeParams, lastWriteTimeUtc);
 
             // write to stream
-            context.Response.ContentType = resizeParams.format == "png" ? "image/png" : "image/jpeg";
+            context.Response.ContentType = resizeParams.format switch
+            {
+                "png" => "image/png",
+                "webp" => "image/webp",
+                _ => "image/jpeg"
+            };
             context.Response.ContentLength = imageData.Size;
             await context.Response.Body.WriteAsync(imageData.ToArray(), 0, (int)imageData.Size);
 
@@ -191,7 +197,7 @@ namespace ImageResizer.AspNetCore
 
             // optionally pad
             if (resizeParams.mode == "pad")
-                resizedBitmap = Padding.PaddingImage(resizedBitmap, paddedWidth, paddedHeight, resizeParams.format != "png");
+                resizedBitmap = Padding.PaddingImage(resizedBitmap, paddedWidth, paddedHeight, resizeParams.format != "png" && resizeParams.format != "webp");
 
             // watermarkText
             if (resizeParams.wmtext != 0)
@@ -209,7 +215,12 @@ namespace ImageResizer.AspNetCore
 
             // encode
             var resizedImage = SKImage.FromBitmap(resizedBitmap);
-            var encodeFormat = resizeParams.format == "png" ? SKEncodedImageFormat.Png : SKEncodedImageFormat.Jpeg;
+            var encodeFormat = resizeParams.format switch
+            {
+                "png" => SKEncodedImageFormat.Png,
+                "webp" => SKEncodedImageFormat.Webp,
+                _ => SKEncodedImageFormat.Jpeg
+            };
             imageData = resizedImage.Encode(encodeFormat, resizeParams.quality);
 
             // cache the result
@@ -272,9 +283,9 @@ namespace ImageResizer.AspNetCore
             // extract resize params
 
             if (query.ContainsKey("format"))
-                resizeParams.format = query["format"];
+                resizeParams.format = query["format"].ToString().ToLowerInvariant();
             else
-                resizeParams.format = path.Value.Substring(path.Value.LastIndexOf('.') + 1);
+                resizeParams.format = path.Value.Substring(path.Value.LastIndexOf('.') + 1).ToLowerInvariant();
 
             if (query.ContainsKey("autorotate"))
                 bool.TryParse(query["autorotate"], out resizeParams.autorotate);

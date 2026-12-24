@@ -11,7 +11,7 @@ namespace ImageResizer.AspNetCore.Helpers
         public int h;
         public bool autorotate;
         public int quality; // 0 - 100
-        public string format; // png, jpg, jpeg
+        public string format; // png, jpg, jpeg, webp
         public string mode; // pad, max, crop, stretch
         public short wmtext;
         public short wmimage;

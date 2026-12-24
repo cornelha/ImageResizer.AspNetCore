@@ -8,7 +8,7 @@ A lightweight, fast image processing middleware for ASP.NET Core that enables on
 
 - **Resize images** - Scale images to specific dimensions
 - **Crop images** - Extract specific regions from images
-- **Format conversion** - Convert between PNG, JPG, and JPEG
+- **Format conversion** - Convert between PNG, JPG, JPEG, and WebP
 - **Image quality control** - Adjust compression quality
 - **Auto-rotation** - Automatically rotate images based on EXIF orientation
 - **Padding mode** - Add padding to maintain aspect ratio
@@ -191,8 +191,8 @@ Add image watermark:
 | `w` | int | 0 | Width in pixels (0 = auto-calculate) |
 | `h` | int | 0 | Height in pixels (0 = auto-calculate) |
 | `mode` | string | max | Resize mode: `max`, `pad`, `crop`, `stretch` |
-| `format` | string | original | Output format: `jpg`, `jpeg`, `png` |
-| `quality` | int | 100 | JPEG quality (1-100) |
+| `format` | string | original | Output format: `jpg`, `jpeg`, `png`, `webp` |
+| `quality` | int | 100 | JPEG and WebP quality (1-100) |
 | `autorotate` | bool | false | Auto-rotate based on EXIF orientation |
 | `wmtext` | int | 0 | Text watermark ID (requires config) |
 | `wmimage` | int | 0 | Image watermark ID (requires config) |
@@ -231,8 +231,8 @@ To use watermarks, create an `ImageResizerJson.json` file in your `wwwroot` dire
 
 ## Supported Image Formats
 
-- **Input**: PNG, JPG, JPEG
-- **Output**: PNG, JPG, JPEG
+- **Input**: PNG, JPG, JPEG, WebP
+- **Output**: PNG, JPG, JPEG, WebP
 
 ## Browser Compatibility
 
