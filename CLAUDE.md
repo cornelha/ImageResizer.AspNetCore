@@ -17,7 +17,7 @@ dotnet pack ImageResizer.AspNetCore -c Release
 - There are no test projects and no lint setup. To verify a change, run `TestExample` and request images, for example `/images/kurdcity.jpg?w=200&h=200&mode=crop`.
 - A build also creates the NuGet package (`GeneratePackageOnBuild`).
 - Both projects target `net10.0;net11.0`, so the build needs the .NET 11 SDK. On this Mac, Homebrew `dotnet` is SDK 10 only; use `/usr/local/share/dotnet/dotnet`.
-- `.github/workflows/dotnet-core.yml` builds pull requests to `master` and `release`. A push to `release` also publishes the package to GitHub Packages.
+- `.github/workflows/dotnet-core.yml` builds pull requests to `master` and `release`. A push to `release` also publishes the package to GitHub Packages and to nuget.org (trusted publishing, secret `NUGET_USER`).
 
 ## Architecture
 
